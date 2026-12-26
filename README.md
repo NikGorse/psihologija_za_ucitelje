@@ -1,0 +1,26 @@
+# Psihologija za učitelje
+
+Interaktivna stran za učenje predmeta Psihologija za učitelje.
+
+- **Poglavja:** 15 povzetkov snovi z iskanjem
+- **Kartice:** ponavljanje v razmikih (1, 3, 7, 14 in 30 dni), načrt do datuma izpita
+- **Kviz:** vadba z razlagami, poskusni izpit z mejo 55 %, popravljanje napak, odprta vprašanja
+- **Vaje:** test spomina, atribucije, diagrami, prepoznavanje pojmov v primerih
+
+Stran je navaden HTML, CSS in JavaScript brez gradnje. Odpri `index.html` v brskalniku.
+
+## Objava
+
+Settings → Pages → Deploy from a branch → `main`, mapa `/ (root)`.
+
+## Kje kaj popraviš
+
+| Datoteka | Vsebina |
+| --- | --- |
+| `js/poglavja.js` | razlage |
+| `js/kartice.js` | kartice |
+| `js/kviz.js` | kviz in odprta vprašanja |
+| `js/vaje.js` | vaje in diagrami |
+| `js/app.js` | delovanje strani |
+
+Študijski pripomoček, ni uradno gradivo predmeta. Napredek se shranjuje samo v brskalniku.
