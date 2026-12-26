@@ -253,6 +253,16 @@ kamnine(I){
       I.innerHTML=`<p class="velika">${L.length}</p><p><b>Fluentnost</b> je število zamisli, torej ${L.length}. Presodi še:</p><ul><li><b>Fleksibilnost:</b> v koliko različnih skupin sodijo (orodje, nakit, igra, umetnost …)?</li><li><b>Originalnost:</b> katere zamisli ne bi imel skoraj nihče drug?</li><li><b>Primernost:</b> bi zamisel res delovala?</li></ul><ul class="ideje">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="gumb" id="z">Poskusi znova</button>`;$('#z').onclick=()=>POSKUSI.kamnine(I)},250)};
 }};
 
+// ---------- svetla in temna različica ----------
+// Dokler ne izbereš z gumbom, stran sledi nastavitvi naprave.
+const sistem=matchMedia('(prefers-color-scheme:dark)'),koren=document.documentElement;
+const temna=()=>koren.dataset.theme?koren.dataset.theme=='dark':sistem.matches;
+const gumbTema=()=>{const t=temna(),n=t?'Vklopi svetlo različico':'Vklopi temno različico',g=$('#tema');g.classList.toggle('jetemna',t);g.setAttribute('aria-label',n);g.title=n};
+$('#tema').onclick=()=>{const t=temna()?'light':'dark';koren.dataset.theme=t;try{localStorage.setItem('psi-tema',t)}catch(e){}gumbTema()};
+sistem.addEventListener('change',gumbTema);
+new MutationObserver(gumbTema).observe(koren,{attributes:true,attributeFilter:['data-theme']});
+gumbTema();
+
 // ---------- usmerjanje ----------
 const NAV=[['domov','Domov'],['poglavja','Poglavja'],['kartice','Kartice'],['kviz','Kviz'],['vaje','Vaje']];
 function pot(prvic){

@@ -114,3 +114,6 @@ footer{padding-bottom:96px}.mreza{grid-template-columns:repeat(2,minmax(0,1fr));
 .diag g:focus{outline:0}.diag g:focus-visible>path,.diag g:focus-visible>circle{stroke:var(--ink);stroke-width:11;stroke-dasharray:16 6}
 /* noga je vedno na dnu okna, tudi kadar je vsebine malo */
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{flex:1 0 auto;width:100%}.vrh,footer{flex:none}
+/* gumb pokaže različico, ki jo vklopi: sonce v temni, luna v svetli */
+.tema{width:44px;height:44px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer;padding:0}.tema:hover{background:var(--polje)}.tema svg{width:22px;height:22px}
+.tema .sonce,.tema.jetemna .luna{display:none}.tema.jetemna .sonce{display:block}
