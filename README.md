@@ -24,3 +24,5 @@ Settings → Pages → Deploy from a branch → `main`, mapa `/ (root)`.
 | `js/app.js` | delovanje strani |
 
 Študijski pripomoček, ni uradno gradivo predmeta. Napredek se shranjuje samo v brskalniku.
+
+Ko spremeniš datoteko v `css/` ali `js/`, v `index.html` povečaj številko `?v=`, da brskalniki naložijo novo različico.
