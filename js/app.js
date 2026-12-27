@@ -203,7 +203,7 @@ function izpiti(){
   G.onclick=G.oninput=G.onchange=null;const n=S.t&&!S.t.kon;
   G.innerHTML=`<section class="pas"><div class="glava"><h1>Testni izpit</h1></div>
   ${S.t?`<div class="razlaga nad"><p><b>${n?`Izpit ${S.t.ime} še ni oddan.`:`Zadnji izpit: ${S.t.ime}, ${dec(vseT(S.t))} od ${TOCK} točk.`}</b></p><button class="gumb" id="nad">${n?'Nadaljuj':'Poglej popravljen izpit'}</button></div>`:''}
-  <p>Vsak izpit ima 12 nalog in 36 točk, razporejene enako kot na preverjanju znanja. Vprašanja so nova. Za 55 % potrebuješ 20 točk.</p>
+  <p>Vsak izpit ima 12 nalog in 36 točk. Vprašanja so nova. Za 55 % potrebuješ 20 točk.</p>
   <div class="izpiti">${IZPITI.map((x,i)=>`<button data-i="${i}" class="b${i}"><b>${x.ime}</b><span>Izpit ${x.ime}</span></button>`).join('')}<button data-i="m" class="b4"><b>?</b><span>Mešani izpit</span></button></div><p id="opoz" class="op" aria-live="polite"></p>
   ${S.trez.length?`<h2 style="margin:30px 0 10px">Tvoji rezultati</h2><ul>${S.trez.slice(-8).reverse().map(r=>`<li>Izpit ${r.i}, ${new Date(r.d).toLocaleDateString('sl-SI')}: <b>${dec(r.p)} od ${TOCK}</b> (${Math.round(100*r.p/TOCK)} %)</li>`).join('')}</ul>`:''}
   <h2 style="margin:30px 0 10px">Kako se točkuje</h2><ul><li><b>Drži ali ne drži:</b> pol točke za vsako trditev.</li><li><b>Obkroži vse pravilne:</b> napačno obkrožen odgovor odvzame toliko, kot prinese pravilen, a nikoli pod nič. To pravilo je moja predpostavka.</li><li><b>Daljši odgovori:</b> po oddaji vidiš vzorčni odgovor in merila ter si točke določiš po njih.</li></ul></section>`;
