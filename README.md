@@ -18,6 +18,7 @@ Settings → Pages → Deploy from a branch → `main`, mapa `/ (root)`.
 | Datoteka | Vsebina |
 | --- | --- |
 | `js/poglavja.js` | razlage |
+| `js/domace.js` | razlage po domače pod zvezdicami, s primeri |
 | `js/kartice.js` | kartice |
 | `js/kviz.js` | kviz in odprta vprašanja |
 | `js/vaje.js` | vaje in diagrami |

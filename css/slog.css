@@ -117,3 +117,12 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}main{
 /* gumb pokaže različico, ki jo vklopi: sonce v temni, luna v svetli */
 .tema{width:44px;height:44px;flex:none;display:grid;place-items:center;border:2px solid var(--ink);border-radius:10px;background:none;color:var(--ink);cursor:pointer;padding:0}.tema:hover{background:var(--polje)}.tema svg{width:22px;height:22px}
 .tema .sonce,.tema.jetemna .luna{display:none}.tema.jetemna .sonce{display:block}
+/* zvezdica in razlaga po domače */
+.nw{white-space:nowrap}
+.zv{position:relative;display:inline-grid;place-items:center;width:24px;height:24px;margin:0 2px 0 5px;padding:5px 0 0;border:0;border-radius:50%;background:var(--modra);color:var(--namodri);font:800 32px/24px var(--naslov);vertical-align:middle;cursor:pointer}
+span.zv{cursor:default;margin-left:0}
+button.zv::after{content:"";position:absolute;inset:-9px}
+.zv[aria-expanded=true]{background:var(--rdeca);color:light-dark(#fff,#15161d)}@media(hover:hover){button.zv:hover{background:var(--rdeca);color:light-dark(#fff,#15161d)}}
+.domace{white-space:normal;margin:10px 0 18px;max-width:720px;padding:16px 20px;border:2px solid var(--modra);border-radius:4px 20px 20px 20px;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Atkinson Hyperlegible Next",Verdana,sans-serif}
+.domace p{margin:6px 0 0}.domace .dn{font:800 19px/1.2 var(--naslov);display:block}
+.namig{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--crta)}.namig p{margin:0}

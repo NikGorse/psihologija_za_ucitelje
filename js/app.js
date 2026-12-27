@@ -70,11 +70,27 @@ function domov(){
       $('#znova').onclick=ev=>{ev.stopPropagation();domov()}}};
 }
 
+// ---------- razlage po domače (zvezdice) ----------
+// Zadnjo besedo in zvezdico držimo skupaj, da zvezdica ne pade sama v novo vrstico.
+const zZvezdicami=(id,j,h)=>{(DOMACE[id]||[]).forEach(([r,a,t],n)=>{if(r!=j)return;
+  const z=`<button class="zv" type="button" data-z="${n}" aria-expanded="false" aria-label="Po domače: ${esc(t)}" title="Po domače">*</button>`;
+  h=h.replace(a,()=>a.replace(/([^\s<>]+)(<\/\w+>\)?)?$/,(_,b,k='')=>`<span class="nw">${b}${z}</span>${k}`))});return h};
+function zvezdica(b,id,odpri){
+  const n=b.dataset.z,D=DOMACE[id][n],obst=$(`[data-dom="${n}"]`,G);
+  odpri??=!obst;if(odpri==!!obst)return;
+  b.setAttribute('aria-expanded',odpri);
+  if(!odpri){obst.remove();return}
+  const d=document.createElement('div');d.className='domace';d.dataset.dom=n;d.setAttribute('role','note');
+  d.innerHTML=`<b class="dn">${esc(D[2])}</b><p>${esc(D[3])}</p><p><b>Primer:</b> ${esc(D[4])}</p>`;
+  const sir=b.closest('.primerjava,.scroll'),dt=b.closest('dt'),v=b.closest('li,dd');
+  if(sir)sir.after(d);else if(dt)dt.nextElementSibling.append(d);else if(v)v.append(d);else b.closest('p').after(d);
+}
+
 // ---------- poglavja ----------
 function poglavja(){
   G.innerHTML=`<section class="pas"><div class="glava"><h1>Poglavja</h1><label><span class="op">Išči pojem ali avtorja</span><br><input class="isci" id="isci" type="search" placeholder="npr. Bandura" autocomplete="off"></label></div><div id="zad" class="zad" aria-live="polite"></div><div class="mreza" id="mr">${POGLAVJA.map(pogHtml).join('')}</div></section>`;
   const golo=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(),n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const IDX=[];POGLAVJA.forEach(p=>{p.r.forEach(([t,h],i)=>IDX.push({u:`#p-${p.id}`,i,t,b:golo(h),p:p.t}));KARTICE[p.id].forEach(([a,b])=>IDX.push({u:`#p-${p.id}`,t:a,b,p:p.t,k:1}))});
+  const IDX=[];POGLAVJA.forEach(p=>{p.r.forEach(([t,h],i)=>IDX.push({u:`#p-${p.id}`,i,t,b:golo(h),p:p.t}));(DOMACE[p.id]||[]).forEach(([i,,t,r,e])=>IDX.push({u:`#p-${p.id}`,i,t:t+', po domače',b:r+' Primer: '+e,p:p.t}));KARTICE[p.id].forEach(([a,b])=>IDX.push({u:`#p-${p.id}`,t:a,b,p:p.t,k:1}))});
   $('#isci').oninput=e=>{const q=n(e.target.value.trim());$('#mr').hidden=q.length>1;$('#mr').style.display=q.length>1?'none':'';
     if(q.length<2){$('#zad').innerHTML='';return}
     const z=IDX.filter(x=>n(x.t+' '+x.b).includes(q)).sort((a,b)=>n(b.t).includes(q)-n(a.t).includes(q)).slice(0,20);
@@ -87,11 +103,13 @@ function poglavje(id){
   const nx=POGLAVJA[i+1],b=barva(i),vv=p.vaje.map(x=>VAJE.find(v=>v.id==x));
   // lik v nasprotni barvi, da se loči od ozadja
   G.innerHTML=`<section class="pas pglava ${b}"><div><h1>${p.t}</h1><p>${p.s}. Vir: ${p.vir}.</p></div>${lik(p.o,i+1)}</section>
-  <section class="pas besedilo"><div class="kazalo">${p.r.map(([t],j)=>`<a href="#p-${id}" data-j="${j}">${t}</a>`).join('')}</div><div>${p.r.map(([t,h],j)=>`<div class="raz" id="r${j}"><h2>${t}</h2>${h}</div>`).join('')}</div></section>
+  <section class="pas besedilo"><div class="kazalo">${p.r.map(([t],j)=>`<a href="#p-${id}" data-j="${j}">${t}</a>`).join('')}</div><div id="bes"><div class="namig"><p><span class="zv" aria-hidden="true">*</span> Klikni zvezdico in odpre se razlaga po domače s primerom.</p><button class="gumb s" id="vsez" aria-pressed="false">Odpri vse razlage</button></div>${p.r.map(([t,h],j)=>`<div class="raz" id="r${j}"><h2>${t}</h2>${zZvezdicami(id,j,h)}</div>`).join('')}</div></section>
   ${vv.length?`<section class="pas sklep"><h2 style="margin-bottom:22px">Vaje k poglavju</h2><div class="seznamv">${vv.map(vajaHtml).join('')}</div></section>`:''}
   <section class="pas"><h2 style="margin-bottom:16px">Preveri, kaj znaš</h2><div class="vrsta"><button class="gumb" id="gk">Kartice (${KARTICE[id].length})</button><button class="gumb" id="gq">Kviz (${KVIZ[id].length})</button>${nx?`<a class="gumb s" href="#p-${nx.id}">Naslednje: ${nx.t}</a>`:'<a class="gumb s" href="#kviz">Na poskusni izpit</a>'}</div></section>`;
   const pojdi=j=>$('#r'+j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   $('.kazalo').onclick=e=>{const j=e.target.dataset.j;if(j!=null){e.preventDefault();pojdi(j)}};
+  $('#bes').onclick=e=>{const b=e.target.closest('button.zv');if(b)zvezdica(b,id)};
+  $('#vsez').onclick=e=>{const g=e.currentTarget,o=g.getAttribute('aria-pressed')!='true';$$('button.zv',G).forEach(b=>zvezdica(b,id,o));g.setAttribute('aria-pressed',o);g.textContent=o?'Zapri vse razlage':'Odpri vse razlage'};
   $('#gk').onclick=()=>{izbK=id;location.hash='kartice'};
   $('#gq').onclick=()=>{zacetni={v:mesaj(VPR.filter(q=>q.p.id==id))};location.hash='kviz'};
   if(skok!=null){const j=skok;skok=null;requestAnimationFrame(()=>$('#r'+j)?.scrollIntoView())}
