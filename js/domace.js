@@ -95,7 +95,8 @@ vedenje:[
 [5,'<p>Učimo se z <b>opazovanjem dejanj drugih in njihovih posledic</b>.','Učenje z opazovanjem','Ni ti treba sam pasti v luknjo. Dovolj je, da vidiš, kako je padel nekdo drug.','Sošolko pohvalijo, ker je prosila za pomoč. Naslednji dan za pomoč prosijo še trije.'],
 [5,'<b>Recipročni determinizem:</b>','Recipročni determinizem','Ti vplivaš na okolje, okolje vpliva nate, vse skupaj pa na to, kaj narediš. Krog, ne ravna črta.','Učenka misli, da je ne marajo (osebnost), zato se umika (vedenje), zato je ne povabijo (okolje), zato še bolj misli, da je ne marajo. Krog lahko prekineš na kateremkoli mestu.'],
 [6,'<b>Samoučinkovitost</b>','Samoučinkovitost','Ne »jaz sem super«, ampak »to konkretno nalogo zmorem«. Pri različnih nalogah je lahko različna.','Ista oseba si reče »govor pred razredom, brez težav« in »naloga iz fizike, nimam šans«. Najbolj jo dvigne lastna izkušnja uspeha.'],
-[6,'<b>Naučena nemoč</b>','Naučena nemoč','Tolikokrat ti ni uspelo, da ne poskusiš več, tudi ko bi ti zdaj uspelo.','Učenec je petkrat vadil in petkrat dobil 1. Šesti test odda prazen, čeprav bi polovico znal. Pomagajo majhne naloge, pri katerih vidi, da njegov trud nekaj spremeni.']
+[6,'<b>Naučena nemoč</b>','Naučena nemoč','Tolikokrat ti ni uspelo, da ne poskusiš več, tudi ko bi ti zdaj uspelo.','Učenec je petkrat vadil in petkrat dobil 1. Šesti test odda prazen, čeprav bi polovico znal. Pomagajo majhne naloge, pri katerih vidi, da njegov trud nekaj spremeni.'],
+[5,'<b>Poskus z lutko Bobo:</b>','Lutka Bobo','Otroci niso dobili nobene nagrade in nihče jim ni rekel, naj tepejo. Dovolj je bilo, da so videli.','Učitelj ob vsaki napaki zavije z očmi. Čez mesec dni začnejo z očmi zavijati tudi učenci, ko se zmoti sošolec.']
 ],
 spomin:[
 [0,'<b>sam konstruira</b>','Vsak si zgradi svoje','Isto razlago slišita dva, v glavi pa nastaneta dve različni sliki.','Učitelj reče »pritisk«. Eden pomisli na zračnico, drugi na izpit. Dobro je, da učitelj vpraša: »Povej s svojimi besedami.«'],
@@ -180,7 +181,8 @@ razred:[
 [4,'<b>avtoritativni</b>','Avtoritarni ali avtoritativni','Avtoritarni: »Tako bo, ker sem jaz rekel.« Avtoritativni: »Tako bo, in ti povem, zakaj.« Oba imata pravila, le drugi ima tudi toplino.','Telefon med uro. Avtoritarni ga vzame in zakriči. Permisivni zamiži. Zanemarjajoči sploh ne opazi. Avtoritativni reče: »Dogovor je, da je v torbi, ker nas moti. Pospravi ga, prosim.« In vztraja.'],
 [5,'<b>vpliv</b>','Vpliv','Kdo drži volan: učitelj ali učenci?','Visok vpliv: učitelj določi potek ure. Nizek: učenci sami vodijo razpravo, ali pa je učitelj uro preprosto izgubil iz rok.'],
 [5,'<b>bližina</b>','Bližina','Smo na isti strani ali eden proti drugemu?','Šala, zanimanje in pomoč povečajo bližino. Sarkazem in grožnje jo zmanjšajo. Učitelj je lahko odločen in hkrati blizu.'],
-[6,'<li><b>Opiši dejstva,</b>','Dejstva namesto etiket','Če napadeš osebo, se bo branila. O dejstvih se lahko pogovarjata.','»Vaš sin je nasilen« sproži prepir. »Danes ob desetih je sošolca dvakrat udaril« je nekaj, o čemer se lahko pogovorita.']
+[6,'<li><b>Opiši dejstva,</b>','Dejstva namesto etiket','Če napadeš osebo, se bo branila. O dejstvih se lahko pogovarjata.','»Vaš sin je nasilen« sproži prepir. »Danes ob desetih je sošolca dvakrat udaril« je nekaj, o čemer se lahko pogovorita.'],
+[1,'<h4>Direktivno poučevanje','Direktivno ali nedirektivno','Vprašaj se, kdo poganja uro. Če učitelj, je direktivna. Če tudi učenci, je bolj nedirektivna. Nobena ni vedno slaba: pri varnostnih navodilih v laboratoriju potrebuješ direktivno.','Direktivno: »Zapišite. Koliko je sedem krat osem? Prav. Naprej.« Nedirektivno: »Tina predlaga drugo pot. Kaj mislite, zakaj bi delovala?«']
 ],
 ocenjevanje:[
 [0,'<b>Formativno</b>','Formativno in sumativno','Formativno: kje si in kako naprej. Sumativno: kam si prišel.','Vozniški izpit je sumativen. Inštruktorjevo »prej poglej v ogledalo« je formativno.'],

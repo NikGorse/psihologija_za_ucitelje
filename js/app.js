@@ -9,7 +9,7 @@ const barva=i=>['rumena','modra','rdeca'][i%3];
 const st=(n,a,b,c,d)=>n+' '+(n%100==1?a:n%100==2?b:n%100==3||n%100==4?c:d);
 
 // ---------- shranjeni napredek ----------
-let S={k:{},q:{},o:{},izpit:'',rez:[]};
+let S={k:{},q:{},o:{},izpit:'',rez:[],t:null,trez:[]};
 try{S={...S,...JSON.parse(localStorage.getItem(KLJUC)||'{}')}}catch(e){}
 const shrani=()=>{try{localStorage.setItem(KLJUC,JSON.stringify(S))}catch(e){}};
 const danesD=()=>{const d=new Date;d.setHours(0,0,0,0);return d.getTime()};
@@ -58,6 +58,7 @@ function domov(){
   <section class="pas danes"><div><span class="st">${v.length}</span><p>${v.length?'kartic čaka danes. Ponovi jih, preden začneš z novo snovjo.':'kartic čaka. Za danes je ponavljanje končano.'}</p><a class="gumb" href="#kartice">${v.length?'Začni ponavljati':'Odpri kartice'}</a></div>
   <div><span class="st">${sk} %</span><p>snovi je osvojene. Lik poglavja se napolni, ko znaš kartice in odgovoriš na kviz.</p><a class="gumb" href="#kviz">Preveri se v kvizu</a></div>
   <div><span class="st">${d==null?'?':d<0?'0':d}</span><p id="izp">${d==null?'Vpiši datum izpita in stran razporedi nove kartice po dnevih.':d<0?'Datum izpita je mimo. Vpiši novega, če greš še enkrat.':d==0?'Izpit je danes. Vso srečo!':(d==1?'dan':d==2?'dneva':d==3||d==4?'dnevi':'dni')+' do izpita. Načrt: '+st(noveNaDan(),'nova kartica','novi kartici','nove kartice','novih kartic')+' na dan.'}</p><label for="datum">Datum izpita</label><input type="date" id="datum" value="${esc(S.izpit)}"></div></section>
+  <section class="pas pasica"><div><h2>Testni izpit</h2><p>Zgradba kot na preverjanju znanja: 12 nalog, 36 točk. Drži ali ne drži, obkroževanje, pojmi, atribucije in daljši odgovori.</p></div><a class="gumb" href="#izpit">Izberi izpit</a></section>
   <section class="pas"><div class="glava"><h2>Poglavja</h2><a href="#poglavja">Išči po snovi</a></div><div class="mreza">${POGLAVJA.map(pogHtml).join('')}</div></section>
   <section class="pas sklep"><div class="glava"><h2>Poskusi na sebi</h2><a href="#vaje">Vse vaje</a></div><div class="seznamv">${['seznam','razpon','atribucije','kohlberg','podkrepitev','wubbels'].map(i=>vajaHtml(VAJE.find(v=>v.id==i))).join('')}</div></section>`;
   $('#datum').onchange=e=>{S.izpit=e.target.value;shrani();domov();$('#datum').focus()};
@@ -105,7 +106,7 @@ function poglavje(id){
   G.innerHTML=`<section class="pas pglava ${b}"><div><h1>${p.t}</h1><p>${p.s}. Vir: ${p.vir}.</p></div>${lik(p.o,i+1)}</section>
   <section class="pas besedilo"><div class="kazalo">${p.r.map(([t],j)=>`<a href="#p-${id}" data-j="${j}">${t}</a>`).join('')}</div><div id="bes"><div class="namig"><p><span class="zv" aria-hidden="true">*</span> Klikni zvezdico in odpre se razlaga po domače s primerom.</p><button class="gumb s" id="vsez" aria-pressed="false">Odpri vse razlage</button></div>${p.r.map(([t,h],j)=>`<div class="raz" id="r${j}"><h2>${t}</h2>${zZvezdicami(id,j,h)}</div>`).join('')}</div></section>
   ${vv.length?`<section class="pas sklep"><h2 style="margin-bottom:22px">Vaje k poglavju</h2><div class="seznamv">${vv.map(vajaHtml).join('')}</div></section>`:''}
-  <section class="pas"><h2 style="margin-bottom:16px">Preveri, kaj znaš</h2><div class="vrsta"><button class="gumb" id="gk">Kartice (${KARTICE[id].length})</button><button class="gumb" id="gq">Kviz (${KVIZ[id].length})</button>${nx?`<a class="gumb s" href="#p-${nx.id}">Naslednje: ${nx.t}</a>`:'<a class="gumb s" href="#kviz">Na poskusni izpit</a>'}</div></section>`;
+  <section class="pas"><h2 style="margin-bottom:16px">Preveri, kaj znaš</h2><div class="vrsta"><button class="gumb" id="gk">Kartice (${KARTICE[id].length})</button><button class="gumb" id="gq">Kviz (${KVIZ[id].length})</button>${nx?`<a class="gumb s" href="#p-${nx.id}">Naslednje: ${nx.t}</a>`:'<a class="gumb s" href="#izpit">Na testni izpit</a>'}</div></section>`;
   const pojdi=j=>$('#r'+j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
   $('.kazalo').onclick=e=>{const j=e.target.dataset.j;if(j!=null){e.preventDefault();pojdi(j)}};
   $('#bes').onclick=e=>{const b=e.target.closest('button.zv');if(b)zvezdica(b,id)};
@@ -150,9 +151,9 @@ function kviz(){
   const nar=VPR.filter(q=>S.q[q.id]===0);
   G.innerHTML=`<section class="pas"><div class="glava"><h1>Kviz</h1></div><div class="tri">
   <div><h2>Vadba</h2><p>Po vsakem odgovoru dobiš razlago.</p><label for="qp">Poglavje</label>${izbPog('qp')}<button class="gumb" id="vad">Začni vadbo</button></div>
-  <div><h2>Poskusni izpit</h2><p>30 vprašanj iz vse snovi, 40 minut, razlage na koncu. Meja je 55 %, tako kot pri predmetu.</p><button class="gumb" id="izp">Začni izpit</button></div>
+  <div><h2>Hitri preizkus</h2><p>30 vprašanj z enim pravilnim odgovorom, 40 minut, razlage na koncu. Za pravo zgradbo izpita pojdi na <a href="#izpit" style="color:inherit">Izpit</a>.</p><button class="gumb" id="izp">Začni preizkus</button></div>
   <div><h2>Moje napake</h2><p>${nar.length?st(nar.length,'vprašanje čaka','vprašanji čakata','vprašanja čakajo','vprašanj čaka')+' na popravek.':'Trenutno nimaš napačnih odgovorov.'}</p><button class="gumb" id="nap"${nar.length?'':' disabled'}>Popravi napake</button></div></div>
-  ${S.rez.length?`<p>Zadnji poskusni izpiti: <b>${S.rez.slice(-5).map(r=>r+' %').join(', ')}</b></p>`:''}
+  ${S.rez.length?`<p>Zadnji hitri preizkusi: <b>${S.rez.slice(-5).map(r=>r+' %').join(', ')}</b></p>`:''}
   <h2 style="margin:36px 0 10px">Odprta vprašanja</h2><p>Izpit je pisni, zato vadi tudi daljše odgovore. Napiši odgovor, nato ga primerjaj z opornimi točkami.</p>
   <div>${ODPRTA.map((o,i)=>`<details data-i="${i}"><summary>${esc(o[1])}</summary><div style="padding:8px 0 18px;max-width:760px"><label class="op" for="o${i}">Tvoj odgovor</label><textarea id="o${i}">${esc(S.o[hash(o[1])]||'')}</textarea><p style="margin-top:12px"><button class="gumb" data-t="${i}">Pokaži oporne točke</button></p><div class="tocke" hidden><p><b>Odkljukaj, kar je v tvojem odgovoru.</b></p>${o[2].map((t,j)=>`<label><input type="checkbox" id="t${i}-${j}">${esc(t)}</label>`).join('')}<p class="op"><a href="#p-${o[0]}">Ponovi poglavje ${POGLAVJA.find(p=>p.id==o[0]).t}</a></p></div></div></details>`).join('')}</div></section>`;
   $('#vad').onclick=()=>{const p=$('#qp').value;igraj(mesaj(VPR.filter(q=>!p||q.p.id==p)).slice(0,p?99:15))};
@@ -168,14 +169,14 @@ function igraj(v,izpit){
   const izid=()=>{clearInterval(ura);tipke=null;const p=Q.filter(x=>x.a===x.q.o[0]).length,pct=Math.round(100*p/Q.length);
     if(izpit){Q.forEach(x=>zapisi(x.q,x.a));S.rez=[...S.rez,pct].slice(-20);shrani()}
     const nap=Q.filter(x=>x.a!==x.q.o[0]);
-    G.innerHTML=`<section class="pas"><div class="oder"><h1>${izpit?(100*p/Q.length>=55?'Izpit bi bil opravljen':'Tokrat še pod mejo 55 %'):'Rezultat'}</h1><p class="velika">${pct} %</p><p>Pravilnih odgovorov: ${p} od ${Q.length}.</p><div class="vrsta">${nap.length?'<button class="gumb" id="pop">Ponovi napačne</button>':''}<button class="gumb s" id="naz">Nazaj na kviz</button></div>
+    G.innerHTML=`<section class="pas"><div class="oder"><h1>${izpit?(100*p/Q.length>=55?'Nad mejo 55 %':'Tokrat še pod mejo 55 %'):'Rezultat'}</h1><p class="velika">${pct} %</p><p>Pravilnih odgovorov: ${p} od ${Q.length}.</p><div class="vrsta">${nap.length?'<button class="gumb" id="pop">Ponovi napačne</button>':''}<button class="gumb s" id="naz">Nazaj na kviz</button></div>
     ${nap.length?`<h2 style="margin-top:20px">Kaj ponoviti</h2><div>${nap.map(x=>`<details><summary>${esc(x.q.v)}</summary><p>${x.a?`Tvoj odgovor: ${esc(x.a)}. `:'Brez odgovora. '}<b>Pravilno: ${esc(x.q.o[0])}.</b></p><p>${esc(x.q.r)} <a href="#p-${x.q.p.id}">${x.q.p.t}</a></p></details>`).join('')}</div>`:'<p>Brez napake.</p>'}</div></section>`;
     if($('#pop'))$('#pop').onclick=()=>igraj(mesaj(nap.map(x=>x.q)));$('#naz').onclick=kviz;scrollTo(0,0)};
   const risi=()=>{const x=Q[i],z=!izpit&&x.a!=null;
-    G.innerHTML=`<section class="pas"><div class="oder"><div class="meta"><span>${izpit?'Poskusni izpit':x.q.p.t}</span><span>${i+1} od ${Q.length}${izpit?' <b id="ura"></b>':''}</span></div><div class="trak"><i style="width:${100*(i+(z?1:0))/Q.length}%"></i></div><h1 class="vpr" id="vp" tabindex="-1">${esc(x.q.v)}</h1>
+    G.innerHTML=`<section class="pas"><div class="oder"><div class="meta"><span>${izpit?'Hitri preizkus':x.q.p.t}</span><span>${i+1} od ${Q.length}${izpit?' <b id="ura"></b>':''}</span></div><div class="trak"><i style="width:${100*(i+(z?1:0))/Q.length}%"></i></div><h1 class="vpr" id="vp" tabindex="-1">${esc(x.q.v)}</h1>
     <div class="odg">${x.o.map((o,j)=>`<button data-j="${j}" class="${z?(o===x.q.o[0]?'prav':o===x.a?'nar':''):x.a===o?'izb':''}"${z?' disabled':''}${izpit?` aria-pressed="${x.a===o}"`:''}><span>${esc(o)}</span>${z?`<span>${o===x.q.o[0]?'Pravilno':o===x.a?'Tvoj odgovor':''}</span>`:''}</button>`).join('')}</div>
     <div aria-live="polite">${z?`<div class="razlaga"><p><b>${x.a===x.q.o[0]?'Tako je.':'Ne še.'}</b> ${esc(x.q.r)}</p></div>`:''}</div>
-    <div class="vrsta">${izpit&&i?'<button class="gumb s" id="pr">Prejšnje</button>':''}${z||izpit?`<button class="gumb" id="na">${i<Q.length-1?'Naprej':izpit?'Oddaj izpit':'Pokaži rezultat'}</button>`:''}</div><p class="op" id="opo" aria-live="polite"></p></div></section>`;
+    <div class="vrsta">${izpit&&i?'<button class="gumb s" id="pr">Prejšnje</button>':''}${z||izpit?`<button class="gumb" id="na">${i<Q.length-1?'Naprej':izpit?'Oddaj preizkus':'Pokaži rezultat'}</button>`:''}</div><p class="op" id="opo" aria-live="polite"></p></div></section>`;
     let potrjeno=false;
     const naprej=()=>{if(i<Q.length-1){i++;risi();$('#vp').focus({preventScroll:true});scrollTo(0,0)}else{const m=Q.filter(y=>y.a==null).length;if(izpit&&m&&!potrjeno){potrjeno=true;$('#opo').textContent=`Neodgovorjenih vprašanj: ${m}. Za oddajo pritisni še enkrat.`}else izid()}};
     $('.odg').onclick=e=>{const b=e.target.closest('button');if(!b||z)return;x.a=x.o[+b.dataset.j];if(!izpit)zapisi(x.q,x.a);risi();$('#na').focus({preventScroll:true})};
@@ -183,6 +184,68 @@ function igraj(v,izpit){
     tipke=e=>{if('1234'.includes(e.key))$$('.odg button')[+e.key-1]?.click()};if(izpit)tik()};
   const tik=()=>{const s=Math.max(0,Math.round((konec-Date.now())/1e3)),u=$('#ura');if(u)u.textContent=` ${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s)izid()};
   risi();if(izpit)ura=setInterval(tik,1000);
+}
+
+// ---------- testni izpiti po zgradbi preverjanja ----------
+// S.t je zadnji izpit: sl = iz katerega izpita je posamezna naloga, dr = trditve, o = odgovori, m = odkljukana merila
+const TOCK=36,MEJA=20,dec=x=>String(Math.round(x*100)/100).replace('.',','),tock=n=>st(n,'točka','točki','točke','točk');
+const naloge=t=>[{v:'drzi',t:6,p:t.dr.map(([i,j])=>IZPITI[i].d[j])},...t.sl.map((i,j)=>IZPITI[i].n[j]),{v:'lastno',t:5}];
+const norm=s=>cist(s||'').replace(/[.!]$/,'').replace(/\s+/g,' ');
+// [dosežene točke, ali jih je izračunala stran]
+function oceniN(t,n,i){const o=t.o[i]||{},m=t.m[i]||{},k=a=>a.filter((_,j)=>m[j]).length;
+  if(n.v=='drzi')return n.p.filter((x,j)=>o[j]===x[1]).length*.5;
+  if(n.v=='vec'){const P=n.o.filter(x=>x[1]).length,d=n.o.reduce((a,x,j)=>a+(o[j]?(x[1]?1:-1):0),0);return Math.max(0,n.t*d/P)}
+  if(n.v=='vpis')return n.p.filter((x,j)=>new RegExp(x[2]).test(norm(o[j]))).length;
+  return Object.values(m).filter(Boolean).length}
+const vseT=t=>naloge(t).reduce((a,n,i)=>a+oceniN(t,n,i),0);
+const prazna=(t,n,i)=>{const o=t.o[i]||{};return n.v=='drzi'?n.p.some((_,j)=>o[j]==null):n.v=='vec'?!Object.values(o).some(Boolean):n.v=='odprto'?!(o[0]||'').trim():(n.v=='lastno'?[0,1]:n.p).some((_,j)=>!(o[j]||'').trim())};
+function izpiti(){
+  G.onclick=G.oninput=G.onchange=null;const n=S.t&&!S.t.kon;
+  G.innerHTML=`<section class="pas"><div class="glava"><h1>Testni izpit</h1></div>
+  ${S.t?`<div class="razlaga nad"><p><b>${n?`Izpit ${S.t.ime} še ni oddan.`:`Zadnji izpit: ${S.t.ime}, ${dec(vseT(S.t))} od ${TOCK} točk.`}</b></p><button class="gumb" id="nad">${n?'Nadaljuj':'Poglej popravljen izpit'}</button></div>`:''}
+  <p>Vsak izpit ima 12 nalog in 36 točk, razporejene enako kot na preverjanju znanja. Vprašanja so nova. Za 55 % potrebuješ 20 točk.</p>
+  <div class="izpiti">${IZPITI.map((x,i)=>`<button data-i="${i}" class="b${i}"><b>${x.ime}</b><span>Izpit ${x.ime}</span></button>`).join('')}<button data-i="m" class="b4"><b>?</b><span>Mešani izpit</span></button></div><p id="opoz" class="op" aria-live="polite"></p>
+  ${S.trez.length?`<h2 style="margin:30px 0 10px">Tvoji rezultati</h2><ul>${S.trez.slice(-8).reverse().map(r=>`<li>Izpit ${r.i}, ${new Date(r.d).toLocaleDateString('sl-SI')}: <b>${dec(r.p)} od ${TOCK}</b> (${Math.round(100*r.p/TOCK)} %)</li>`).join('')}</ul>`:''}
+  <h2 style="margin:30px 0 10px">Kako se točkuje</h2><ul><li><b>Drži ali ne drži:</b> pol točke za vsako trditev.</li><li><b>Obkroži vse pravilne:</b> napačno obkrožen odgovor odvzame toliko, kot prinese pravilen, a nikoli pod nič. To pravilo je moja predpostavka.</li><li><b>Daljši odgovori:</b> po oddaji vidiš vzorčni odgovor in merila ter si točke določiš po njih.</li></ul></section>`;
+  if($('#nad'))$('#nad').onclick=()=>list();
+  let potrdi=null;
+  $('.izpiti').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;
+    if(n&&Object.keys(S.t.o).length&&potrdi!==i){potrdi=i;$('#opoz').textContent=`Izpit ${S.t.ime} še ni oddan. Če klikneš še enkrat, se njegovi odgovori izbrišejo.`;return}
+    const r=()=>Math.random()*IZPITI.length|0;
+    S.t=i=='m'?{ime:'mešani',sl:IZPITI[0].n.map(r),dr:mesaj(IZPITI.flatMap((x,a)=>x.d.map((_,c)=>[a,c]))).slice(0,12)}:{ime:IZPITI[i].ime,sl:IZPITI[i].n.map(()=>+i),dr:IZPITI[i].d.map((_,c)=>[+i,c])};
+    S.t.o={};S.t.m={};S.t.kon=false;shrani();list()};
+}
+function list(){
+  const t=S.t,N=naloge(t),K=t.kon,crke='abcd';
+  const polje=(i,j,vr=5,opis='Tvoj odgovor')=>{const v=t.o[i]?.[j]||'';return K?`<p class="moj">${v.trim()?esc(v):'<i>Brez odgovora</i>'}</p>`:vr==1?`<input class="pis" data-o="${i}-${j}" value="${esc(v)}" autocomplete="off" aria-label="${esc(opis)}">`:`<textarea data-o="${i}-${j}" style="min-height:${vr*30}px" aria-label="${esc(opis)}">${esc(v)}</textarea>`};
+  const vzor=m=>K?`<div class="vzor"><b>Vzorčni odgovor</b><p>${esc(m)}</p></div>`:'';
+  const merila=(i,k,od=0)=>K?`<div class="tocke">${k.map((x,j)=>`<label><input type="checkbox" data-m="${i}-${od+j}"${t.m[i]?.[od+j]?' checked':''}>${esc(x)} (1 točka)</label>`).join('')}</div>`:'';
+  const telo=(n,i)=>({
+    drzi:()=>`<h2>Označi, ali trditev drži.</h2><div class="trd">${n.p.map((x,j)=>{const o=t.o[i]?.[j];return`<div class="${K?(o===x[1]?'ok':'ne'):''}"><p>${esc(x[0])}${K&&o!==x[1]?`<small>${esc(x[2])}</small>`:''}</p><div role="group" aria-label="Trditev ${j+1}">${[1,0].map(z=>`<button data-d="${j}-${z}" aria-pressed="${o===z}"${K?' disabled':''} class="${K&&x[1]===z?'res':''}">${z?'drži':'ne drži'}</button>`).join('')}</div></div>`}).join('')}</div>`,
+    odprto:()=>`<h2>${esc(n.q)}</h2>${polje(i,0,n.t+2)}${vzor(n.m)}${merila(i,n.k)}`,
+    vec:()=>`<h2>${esc(n.q)} Obkroži vse pravilne trditve.</h2><div class="obk">${n.o.map((x,j)=>`<button data-v="${i}-${j}" aria-pressed="${!!t.o[i]?.[j]}"${K?' disabled':''} class="${K?(x[1]?'res':t.o[i]?.[j]?'nar':''):''}"><b>${crke[j]}</b><span>${esc(x[0])}</span></button>`).join('')}</div>${K?`<div class="vzor"><p>${esc(n.r)}</p></div>`:''}`,
+    vpis:()=>`<h2>${esc(n.q)}</h2>${n.p.map((x,j)=>`<div class="vpis"><span>${esc(x[0])}</span>${polje(i,j,1,x[0])}<span>${esc(x[1])}</span></div>${K?`<p class="${new RegExp(x[2]).test(norm(t.o[i]?.[j]))?'dob':'sla'}">Pravilno: <b>${esc(x[3])}</b></p>`:''}`).join('')}`,
+    pojma:()=>`<h2>Opredeli pojem.</h2>${n.p.map((x,j)=>`<div class="pojem"><h3>${esc(x[0])}</h3>${polje(i,j,4,x[0])}${vzor(x[1])}${merila(i,x[2],j*2)}</div>`).join('')}`,
+    atr:()=>`<h2>${esc(n.q)}</h2>${n.p.map((x,j)=>`<div class="pojem"><p style="margin-bottom:8px">${esc(x[0])} … <b>(${esc(x[1])})</b></p>${polje(i,j,1,x[0])}${vzor(x[2])}${merila(i,['Moj primer ustreza zahtevani atribuciji.'],j)}</div>`).join('')}`,
+    lastno:()=>`<h2>Zastavi si vprašanje iz snovi, ki jo najbolje poznaš, in nanj odgovori.</h2><p>Pazi na višjo raven vprašanja in dovolj poglobljen odgovor. Vprašanje naj ne bo podobno prejšnjim.</p><h3>Vprašanje</h3>${polje(i,0,2,'Tvoje vprašanje')}<h3 style="margin-top:14px">Odgovor</h3>${polje(i,1,6)}${K?'<div class="vzor"><b>Primer dobrega vprašanja</b><p>Zakaj lahko pohvala »Kako si pameten!« škodi motivaciji? Pojasni s pojmovanji inteligentnosti in atribucijami ter predlagaj boljšo povratno informacijo.</p></div>':''}${merila(i,LASTNO)}`
+  })[n.v]();
+  const noga=()=>{const p=vseT(t);return`<p class="velika">${dec(p)}</p><p>od ${TOCK} točk, to je ${Math.round(100*p/TOCK)} %. ${p>=MEJA?'Meja 55 % je dosežena.':'Do meje 55 % (20 točk) še manjka: '+dec(20-p)+'.'}</p>`};
+  G.innerHTML=`<section class="pas"><div class="pola"><div class="polag"><h1>Izpit ${t.ime}</h1>${K?`<div id="skup" aria-live="polite">${noga()}</div><p><b>Zdaj preglej daljše odgovore</b> in pri vsakem odkljukaj merila, ki jih izpolnjuje. Točke se sproti seštejejo.</p>`:'<p>12 nalog, 36 točk. Odgovori se sproti shranjujejo, zato lahko izpit nadaljuješ kasneje.</p>'}</div>
+  ${N.map((n,i)=>`<article class="nal" id="nal${i}"><div class="nst"><b>${i+1}</b><span data-t="${i}">${K?dec(oceniN(t,n,i))+' / ':''}${tock(n.t)}</span></div><div>${telo(n,i)}</div></article>`).join('')}
+  <div class="vrsta" style="padding-top:24px">${K?'<button class="gumb" id="nov">Izberi drug izpit</button>':'<button class="gumb" id="odd">Oddaj izpit</button><button class="gumb s" id="nov">Shrani in nadaljuj kasneje</button>'}</div><p class="op" id="opo" aria-live="polite" style="margin-top:12px"></p></div></section>`;
+  scrollTo(0,0);G.focus({preventScroll:true});
+  const daj=(i,j,v)=>{(t.o[i]??={})[j]=v;shrani()};
+  let potrdi=false;
+  G.oninput=e=>{const o=e.target.dataset.o;if(o){const [i,j]=o.split('-');daj(i,j,e.target.value)}};
+  G.onchange=e=>{const m=e.target.dataset.m;if(!m)return;const [i,j]=m.split('-');(t.m[i]??={})[j]=e.target.checked;
+    const z=S.trez.find(r=>r.id===t.id);if(z)z.p=vseT(t);shrani();$('#skup').innerHTML=noga();$(`[data-t="${i}"]`).textContent=dec(oceniN(t,N[i],i))+' / '+tock(N[i].t)};
+  G.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.d){const [j,z]=b.dataset.d.split('-').map(Number);daj(0,j,z);$$('button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x==b))}
+    else if(b.dataset.v){const [i,j]=b.dataset.v.split('-'),v=!t.o[i]?.[j];daj(i,j,v);b.setAttribute('aria-pressed',v)}
+    else if(b.id=='nov'){izpiti();scrollTo(0,0)}
+    else if(b.id=='odd'){const pr=N.map((n,i)=>prazna(t,n,i)?i+1:0).filter(Boolean);
+      if(pr.length&&!potrdi){potrdi=true;$('#opo').textContent=`Nedokončane naloge: ${pr.join(', ')}. Za oddajo klikni še enkrat.`;return}
+      t.kon=true;t.id=Date.now();S.trez=[...S.trez,{id:t.id,i:t.ime,d:danesD(),p:vseT(t)}].slice(-20);shrani();list()}};
 }
 
 // ---------- vaje ----------
@@ -292,13 +355,13 @@ new MutationObserver(gumbTema).observe(koren,{attributes:true,attributeFilter:['
 gumbTema();
 
 // ---------- usmerjanje ----------
-const NAV=[['domov','Domov'],['poglavja','Poglavja'],['kartice','Kartice'],['kviz','Kviz'],['vaje','Vaje']];
+const NAV=[['domov','Domov'],['poglavja','Poglavja'],['kartice','Kartice'],['kviz','Kviz'],['vaje','Vaje'],['izpit','Izpit']];
 function pot(prvic){
-  clearInterval(ura);casi.forEach(clearTimeout);casi=[];tipke=null;G.onclick=G.oninput=null;
+  clearInterval(ura);casi.forEach(clearTimeout);casi=[];tipke=null;G.onclick=G.oninput=G.onchange=null;
   const h=location.hash.slice(1)||'domov',del=h[0]=='p'&&h[1]=='-'?'poglavja':h[0]=='v'&&h[1]=='-'?'vaje':h;
   $('#nav').innerHTML=NAV.map(([a,t])=>`<a href="#${a}"${a==del?' aria-current="page"':''}>${t}</a>`).join('');
   scrollTo(0,0);
-  if(h.startsWith('p-'))poglavje(h.slice(2));else if(h.startsWith('v-'))vaja(h.slice(2));else(({poglavja,kartice,kviz,vaje})[h]||domov)();
+  if(h.startsWith('p-'))poglavje(h.slice(2));else if(h.startsWith('v-'))vaja(h.slice(2));else(({poglavja,kartice,kviz,vaje,izpit:izpiti})[h]||domov)();
   if(prvic!==true)G.focus({preventScroll:true});
 }
 addEventListener('hashchange',pot);

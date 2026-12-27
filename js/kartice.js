@@ -91,7 +91,8 @@ vedenje:[
 ['Štirje koraki imitacije po Banduri?','Pozornost, pomnjenje, utrjevanje, motiviranje.'],
 ['Kaj je recipročni determinizem?','Osebnost, vedenje in okolje medsebojno vplivajo drug na drugega.'],
 ['Kaj je samoučinkovitost?','Prepričanje o lastni zmožnosti, da izvedemo dejanja, potrebna za cilj.'],
-['Kaj je naučena nemoč?','Občutje, da nimamo nadzora nad situacijo. Neuspeh pripisujemo stabilnim vzrokom, na katere ne moremo vplivati.']],
+['Kaj je naučena nemoč?','Občutje, da nimamo nadzora nad situacijo. Neuspeh pripisujemo stabilnim vzrokom, na katere ne moremo vplivati.'],
+['Kaj je pokazal poskus z lutko Bobo?','Otroci se vedenja naučijo z opazovanjem modela (Bandura).']],
 spomin:[
 ['Trije deli modela Atkinsona in Shiffrina?','Senzorni, kratkoročni (delovni) in dolgoročni spomin.'],
 ['Zmogljivost in trajanje delovnega spomina?','7 ± 2 enoti, približno 5–20 sekund.'],
@@ -156,7 +157,8 @@ razred:[
 ['Dve dimenziji Wubbelsovega modela?','Vpliv (dominantnost ali podredljivost) in bližina (sodelovanje ali nasprotovanje).'],
 ['Osem vedenj v Wubbelsovem modelu?','Vodi, pomaga, razumevajoč, spodbuja odgovornost, negotov, nezadovoljen, opominja, strog.'],
 ['S čim sta povezani bližina in vpliv?','Bližina z odnosom do predmeta in klimo, vpliv z dosežki.'],
-['Avtoritarni ali avtoritativni slog?','Oba imata visok nadzor, a avtoritativni tudi visoko toplino.']],
+['Avtoritarni ali avtoritativni slog?','Oba imata visok nadzor, a avtoritativni tudi visoko toplino.'],
+['Direktivno in nedirektivno poučevanje?','Direktivno: razlaga, navodila, graja, učenci se odzivajo. Nedirektivno: sprejemanje čustev in zamisli, pobude učencev.']],
 ocenjevanje:[
 ['Štiri merske značilnosti ocenjevanja?','Veljavnost, zanesljivost, objektivnost, občutljivost.'],
 ['Halo učinek?','Na oceno neupravičeno vpliva splošno mnenje o učencu.'],
