@@ -187,13 +187,13 @@ function igraj(v,izpit){
 
 // ---------- vaje ----------
 function vaje(){
-  const sk=[['poskus','Poskusi na sebi'],['diagram','Diagrami za raziskovanje'],['prepoznaj','Prepoznaj pojem v primeru'],['vrstni','Uredi po vrsti']];
+  const sk=[['poskus','Poskusi na sebi'],['diagram','Diagrami za raziskovanje'],['pogovor','Vadi pogovor'],['prepoznaj','Prepoznaj pojem v primeru'],['vrstni','Uredi po vrsti']];
   G.innerHTML=`<section class="pas"><div class="glava"><h1>Vaje</h1></div>${sk.map(([k,t])=>`<h2 style="margin:0 0 18px">${t}</h2><div class="seznamv" style="margin-bottom:44px">${VAJE.filter(v=>v.v==k).map(vajaHtml).join('')}</div>`).join('')}</section>`;
 }
 function vaja(id){
   const v=VAJE.find(x=>x.id==id);if(!v)return vaje();const p=POGLAVJA.find(x=>x.id==v.ch);
   G.innerHTML=`<section class="pas"><div class="${v.v=='diagram'?'':'oder'}"><p class="op" style="margin:0"><a href="#p-${p.id}">${p.t}</a></p><h1>${v.t}</h1><p>${v.s}</p><div id="ig" style="margin-top:12px"></div></div></section>`;
-  const I=$('#ig');({prepoznaj,vrstni,diagram,poskus:()=>POSKUSI[id](I)})[v.v](I,v);
+  const I=$('#ig');({prepoznaj,vrstni,diagram,pogovor,poskus:()=>POSKUSI[id](I)})[v.v](I,v);
 }
 function prepoznaj(I,v){
   const P=mesaj(v.p);let i=0,t=0;
@@ -205,6 +205,16 @@ function prepoznaj(I,v){
       $$('.odg button',I).forEach(x=>{x.disabled=true;if(+x.dataset.j==k)x.classList.add('prav');else if(x.dataset.j==j)x.classList.add('nar')});
       $('#rz').innerHTML=`<div class="razlaga"><p><b>${ok?'Tako je.':'Pravilno: '+v.k[k]+'.'}</b> ${r}</p></div><p style="margin-top:16px"><button class="gumb" id="n">${i<P.length-1?'Naslednji primer':'Zaključi'}</button></p>`;
       $('#n').onclick=()=>{if(++i<P.length)risi();else konecV(I,v,`${t} od ${P.length}`)};$('#n').focus({preventScroll:true})}};
+  risi();
+}
+function pogovor(I,v){
+  const SLOG=['Pasivno','Agresivno','Manipulativno','Asertivno'];let i=0,t=0;
+  const risi=()=>{const [opis,O]=v.p[i],o=mesaj(O);
+    I.innerHTML=`<div class="meta"><span>Pogovor ${i+1} od ${v.p.length}</span><span>Asertivnih: ${t}</span></div><p class="vpr" style="margin:16px 0 20px;max-width:none">${opis}</p><div class="odg slogi">${o.map((x,j)=>`<button data-j="${j}"><span>${x[0]}</span></button>`).join('')}</div><div id="rz" aria-live="polite" style="margin-top:16px"></div>`;
+    $('.odg',I).onclick=e=>{const j=e.target.closest('button')?.dataset.j;if(j==null||$('.prav',I))return;const x=o[j];t+=x[1]==3;
+      $$('.odg button',I).forEach((b,n)=>{b.disabled=true;b.classList.add(o[n][1]==3?'prav':n==j?'nar':'_');b.insertAdjacentHTML('beforeend',`<span>${SLOG[o[n][1]]}</span>`)});
+      $('#rz').innerHTML=`<div class="razlaga"><p><b>${SLOG[x[1]]}.</b> ${x[2]}</p>${x[1]!=3?`<p style="margin-top:8px"><b>Asertivno:</b> ${O.find(y=>y[1]==3)[2]}</p>`:''}</div><p style="margin-top:16px"><button class="gumb" id="n">${i<v.p.length-1?'Naslednji pogovor':'Zaključi'}</button></p>`;
+      $('#n').onclick=()=>{if(++i<v.p.length)risi();else konecV(I,v,`${t} od ${v.p.length}`)};$('#n').focus({preventScroll:true})}};
   risi();
 }
 function konecV(I,v,r){const j=VAJE.filter(x=>x.ch==v.ch),n=j[(j.indexOf(v)+1)%j.length];

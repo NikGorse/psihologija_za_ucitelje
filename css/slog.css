@@ -126,3 +126,7 @@ button.zv::after{content:"";position:absolute;inset:-9px}
 .domace{white-space:normal;margin:10px 0 18px;max-width:720px;padding:16px 20px;border:2px solid var(--modra);border-radius:4px 20px 20px 20px;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Atkinson Hyperlegible Next",Verdana,sans-serif}
 .domace p{margin:6px 0 0}.domace .dn{font:800 19px/1.2 var(--naslov);display:block}
 .namig{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:34px;padding-bottom:18px;border-bottom:1px solid var(--crta)}.namig p{margin:0}
+/* primerjalna tabela smeri */
+.siroka{min-width:640px}.siroka td:first-child{white-space:nowrap}
+.odg button>span+span{flex:none}
+@media(max-width:760px){.slogi button{flex-direction:column;align-items:flex-start;gap:4px}}
