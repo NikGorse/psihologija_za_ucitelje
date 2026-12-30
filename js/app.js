@@ -33,8 +33,7 @@ const danesNovih=()=>Object.values(S.k).filter(x=>x.z===danesD()).length;
 const vrstaDanes=()=>[...mesaj(KART.filter(naVrsti)),...KART.filter(k=>!S.k[k.id]).slice(0,Math.max(0,noveNaDan()-danesNovih()))];
 
 const pogHtml=p=>{const i=POGLAVJA.indexOf(p),n=napredek(p.id);return`<a class="pog" href="#p-${p.id}">${slika(p.id,i)}<b>${p.t}</b><span>${p.s}</span><i>${n?`<span class="crta"><span style="width:${n}%"></span></span>${n} % osvojeno`:'Še ni začeto'}</i></a>`};
-const vajaHtml=v=>{const p=POGLAVJA.find(x=>x.id==v.ch);return`<a href="#v-${v.id}">${slika(p.id,POGLAVJA.indexOf(p))}<div><b>${v.t}</b><span>${v.s}</span></div></a>`};
-const izbPog=(id,x='')=>`<select id="${id}"><option value="">Vsa poglavja</option>${POGLAVJA.map(p=>`<option value="${p.id}"${p.id==x?' selected':''}>${p.t}</option>`).join('')}</select>`;
+const vajaHtml=v=>{return`<a href="#v-${v.id}"><b>${v.t}</b><span>${v.s}</span></a>`};
 
 // ---------- domov ----------
 function domov(){
@@ -106,7 +105,7 @@ function poglavje(id){
 let izbK='',tipke=null;
 function kartice(){
   let vrsta=izbK?mesaj(KART.filter(k=>k.p.id==izbK)):vrstaDanes(),skupaj=vrsta.length,narejenih=0,znam=0,odprta=false;
-  G.innerHTML=`<section class="pas"><div class="oder"><h1>Kartice</h1><div class="izbira" style="margin:0"><label for="kp">Kaj ponavljaš${izbPog('kp',izbK).replace('Vsa poglavja','Današnji načrt')}</label></div><div id="ko" style="display:grid;gap:18px"></div></div></section>`;
+  G.innerHTML=`<section class="pas"><div class="oder"><h1>Kartice</h1><div class="izbira" style="margin:0"><div class="polje"><label for="kp">Kaj ponavljaš</label>${izbPog('kp',izbK,'Današnji načrt')}</div></div><div id="ko" style="display:grid;gap:18px"></div></div></section>`;
   $('#kp').onchange=e=>{izbK=e.target.value;kartice()};
   const O=$('#ko');
   const risi=()=>{odprta=false;const k=vrsta[0];

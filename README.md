@@ -25,6 +25,7 @@ Settings → Pages → Deploy from a branch → `main`, mapa `/ (root)`.
 | `js/izpiti.js` | štirje testni izpiti (12 nalog, 36 točk) |
 | `js/nacela.js` | dvajset načel: razlage, ravnanje učitelja, merila |
 | `js/slike.js` | sličice poglavij in prizor na domači strani |
+| `js/meni.js` | spustni meni za izbiro poglavja |
 | `js/vaje.js` | vaje in diagrami |
 | `js/app.js` | delovanje strani |
 
