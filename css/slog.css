@@ -151,3 +151,7 @@ button.zv::after{content:"";position:absolute;inset:-9px}
 .vzor{background:var(--polje);border-radius:4px 18px 18px 18px;padding:14px 18px;margin:12px 0}.vzor p{margin:4px 0 0}
 @media(max-width:900px){.izpiti{grid-template-columns:repeat(2,minmax(0,1fr))}.izpiti .b4{grid-column:span 2;min-height:110px}}
 @media(max-width:760px){.nal{grid-template-columns:minmax(0,1fr);gap:12px}.nst{display:flex;align-items:baseline;justify-content:space-between}.trd>div{grid-template-columns:minmax(0,1fr)}nav a{padding:0 2px;font-size:14px}}
+/* dvajset načel */
+.nacela{list-style:none;padding:0;max-width:760px}.nacela>li{position:relative;padding:20px 0 6px 64px;margin:0;border-top:1px solid var(--crta)}.nacela>li::before{content:attr(value);position:absolute;left:0;top:14px;font:800 38px/1.1 var(--naslov);color:var(--modra)}
+.nacela p{margin:0 0 10px}.nacela .nt{font-weight:700;font-size:19px;line-height:1.35}.nacela details{border:0;padding:0}.nacela summary{min-height:44px;padding:9px 0;color:var(--modra)}
+@media(max-width:760px){.nacela>li{padding-left:0}.nacela>li::before{position:static;display:block;margin-bottom:6px}}

@@ -60,7 +60,7 @@ function domov(){
   <div><span class="st">${d==null?'?':d<0?'0':d}</span><p id="izp">${d==null?'Vpiši datum izpita in stran razporedi nove kartice po dnevih.':d<0?'Datum izpita je mimo. Vpiši novega, če greš še enkrat.':d==0?'Izpit je danes. Vso srečo!':(d==1?'dan':d==2?'dneva':d==3||d==4?'dnevi':'dni')+' do izpita. Načrt: '+st(noveNaDan(),'nova kartica','novi kartici','nove kartice','novih kartic')+' na dan.'}</p><label for="datum">Datum izpita</label><input type="date" id="datum" value="${esc(S.izpit)}"></div></section>
   <section class="pas pasica"><div><h2>Testni izpit</h2><p>12 nalog, 36 točk. Drži ali ne drži, obkroževanje, pojmi, atribucije in daljši odgovori.</p></div><a class="gumb" href="#izpit">Izberi izpit</a></section>
   <section class="pas"><div class="glava"><h2>Poglavja</h2><a href="#poglavja">Išči po snovi</a></div><div class="mreza">${POGLAVJA.map(pogHtml).join('')}</div></section>
-  <section class="pas sklep"><div class="glava"><h2>Poskusi na sebi</h2><a href="#vaje">Vse vaje</a></div><div class="seznamv">${['seznam','razpon','atribucije','kohlberg','podkrepitev','wubbels'].map(i=>vajaHtml(VAJE.find(v=>v.id==i))).join('')}</div></section>`;
+  <section class="pas sklep"><div class="glava"><h2>Poskusi na sebi</h2><a href="#vaje">Vse vaje</a></div><div class="seznamv">${['razlozi','seznam','razpon','atribucije','kohlberg','podkrepitev'].map(i=>vajaHtml(VAJE.find(v=>v.id==i))).join('')}</div></section>`;
   $('#datum').onchange=e=>{S.izpit=e.target.value;shrani();domov();$('#datum').focus()};
   const od=$('#odziv');
   $('#prelij').onclick=()=>{
@@ -84,7 +84,7 @@ function zvezdica(b,id,odpri){
   const d=document.createElement('div');d.className='domace';d.dataset.dom=n;d.setAttribute('role','note');
   d.innerHTML=`<b class="dn">${esc(D[2])}</b><p>${esc(D[3])}</p><p><b>Primer:</b> ${esc(D[4])}</p>`;
   const sir=b.closest('.primerjava,.scroll'),dt=b.closest('dt'),v=b.closest('li,dd');
-  if(sir)sir.after(d);else if(dt)dt.nextElementSibling.append(d);else if(v)v.append(d);else b.closest('p').after(d);
+  if(sir)sir.after(d);else if(dt)dt.nextElementSibling.append(d);else if(v){const g=$(':scope>.nt',v);g?g.after(d):v.append(d)}else b.closest('p').after(d);
 }
 
 // ---------- poglavja ----------
@@ -250,13 +250,13 @@ function list(){
 
 // ---------- vaje ----------
 function vaje(){
-  const sk=[['poskus','Poskusi na sebi'],['diagram','Diagrami za raziskovanje'],['pogovor','Vadi pogovor'],['prepoznaj','Prepoznaj pojem v primeru'],['vrstni','Uredi po vrsti']];
+  const sk=[['razlozi','Vadi pisni odgovor'],['poskus','Poskusi na sebi'],['diagram','Diagrami za raziskovanje'],['pogovor','Vadi pogovor'],['prepoznaj','Prepoznaj pojem v primeru'],['vrstni','Uredi po vrsti']];
   G.innerHTML=`<section class="pas"><div class="glava"><h1>Vaje</h1></div>${sk.map(([k,t])=>`<h2 style="margin:0 0 18px">${t}</h2><div class="seznamv" style="margin-bottom:44px">${VAJE.filter(v=>v.v==k).map(vajaHtml).join('')}</div>`).join('')}</section>`;
 }
 function vaja(id){
   const v=VAJE.find(x=>x.id==id);if(!v)return vaje();const p=POGLAVJA.find(x=>x.id==v.ch);
   G.innerHTML=`<section class="pas"><div class="${v.v=='diagram'?'':'oder'}"><p class="op" style="margin:0"><a href="#p-${p.id}">${p.t}</a></p><h1>${v.t}</h1><p>${v.s}</p><div id="ig" style="margin-top:12px"></div></div></section>`;
-  const I=$('#ig');({prepoznaj,vrstni,diagram,pogovor,poskus:()=>POSKUSI[id](I)})[v.v](I,v);
+  const I=$('#ig');({prepoznaj,vrstni,diagram,pogovor,razlozi,poskus:()=>POSKUSI[id](I)})[v.v](I,v);
 }
 function prepoznaj(I,v){
   const P=mesaj(v.p);let i=0,t=0;
@@ -268,6 +268,16 @@ function prepoznaj(I,v){
       $$('.odg button',I).forEach(x=>{x.disabled=true;if(+x.dataset.j==k)x.classList.add('prav');else if(x.dataset.j==j)x.classList.add('nar')});
       $('#rz').innerHTML=`<div class="razlaga"><p><b>${ok?'Tako je.':'Pravilno: '+v.k[k]+'.'}</b> ${r}</p></div><p style="margin-top:16px"><button class="gumb" id="n">${i<P.length-1?'Naslednji primer':'Zaključi'}</button></p>`;
       $('#n').onclick=()=>{if(++i<P.length)risi();else konecV(I,v,`${t} od ${P.length}`)};$('#n').focus({preventScroll:true})}};
+  risi();
+}
+function razlozi(I,v){
+  const Q=mesaj(NACELA.map((_,i)=>i));let i=0,sk=0;
+  const risi=()=>{const j=Q[i],n=NACELA[j],D=DOMACE.nacela.find(x=>x[2]==`${j+1}. načelo po domače`);
+    I.innerHTML=`<div class="meta"><span>Načelo ${i+1} od ${Q.length}</span><span>Tvoje točke: ${sk} od ${i*2}</span></div><p class="vpr" style="margin:16px 0 20px;max-width:none">Razloži načelo »${n.t}«</p><label class="op" for="ra">Tvoj odgovor</label><textarea id="ra"></textarea><div class="vrsta" style="margin-top:14px"><button class="gumb" id="pk">Pokaži razlago</button></div><div id="rz" aria-live="polite"></div>`;
+    $('#pk').onclick=()=>{$('#pk').parentElement.remove();
+      $('#rz').innerHTML=`<div class="vzor"><b>${j+1}. načelo</b><p>${n.z}</p><p><b>Primer:</b> ${esc(D[4])}</p></div><p style="margin-top:16px"><b>Odkljukaj, kar je v tvojem odgovoru.</b></p><div class="tocke"><label><input type="checkbox">${n.k} (1 točka)</label><label><input type="checkbox">Navedeš primer ali ravnanje učitelja, ki načelu ustreza. (1 točka)</label></div><details><summary>Kaj naredi učitelj</summary><ul>${n.u.map(x=>`<li>${x}</li>`).join('')}</ul></details><p class="op" style="margin-top:12px">Ponovi: ${n.pov.map(p=>`<a href="#p-${p}">${POGLAVJA.find(x=>x.id==p).t}</a>`).join(', ')}</p><div class="vrsta" style="margin-top:16px"><button class="gumb" id="n">${i<Q.length-1?'Naslednje načelo':'Zaključi'}</button><button class="gumb s" id="kon">Končaj vajo</button></div>`;
+      const vpisi=()=>sk+=$$('.tocke input:checked',I).length,konec=()=>konecV(I,v,`${sk} od ${(i+1)*2}`);
+      $('#n').onclick=()=>{vpisi();if(i<Q.length-1){i++;risi();$('#ra').focus({preventScroll:true});scrollTo(0,0)}else konec()};$('#kon').onclick=()=>{vpisi();konec()}}};
   risi();
 }
 function pogovor(I,v){
