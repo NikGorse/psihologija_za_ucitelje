@@ -32,31 +32,18 @@ const noveNaDan=()=>{const n=KART.filter(k=>!S.k[k.id]).length,d=doIzpita();
 const danesNovih=()=>Object.values(S.k).filter(x=>x.z===danesD()).length;
 const vrstaDanes=()=>[...mesaj(KART.filter(naVrsti)),...KART.filter(k=>!S.k[k.id]).slice(0,Math.max(0,noveNaDan()-danesNovih()))];
 
-// ---------- lik poglavja, ki se polni ----------
-let lik_n=0;
-function lik(o,i,pct){
-  const b=`var(--${barva(i)})`,id='c'+(++lik_n),f={krog:'<circle cx="50" cy="50" r="46"/>',kvadrat:'<rect x="6" y="6" width="88" height="88" rx="4"/>',trikotnik:'<path d="M50 6L96 92H4z"/>'}[o];
-  if(pct==null)return`<svg viewBox="0 0 100 100" aria-hidden="true" fill="${b}">${f}</svg>`;
-  const y=94-88*pct/100;
-  return`<svg viewBox="0 0 100 100" aria-hidden="true"><clipPath id="${id}">${f}</clipPath><g fill="${b}" opacity=".25">${f}</g><rect clip-path="url(#${id})" x="0" y="${y}" width="100" height="${100-y}" fill="${b}"/><g fill="none" stroke="${b}" stroke-width="4">${f}</g></svg>`}
-
-const pogHtml=p=>{const i=POGLAVJA.indexOf(p),n=napredek(p.id);return`<a class="pog" href="#p-${p.id}">${lik(p.o,i,n)}<b>${p.t}</b><span>${p.s}</span><i>${n?n+' % osvojeno':'Še ni začeto'}</i></a>`};
-const vajaHtml=v=>{const p=POGLAVJA.find(x=>x.id==v.ch);return`<a href="#v-${v.id}">${lik(p.o,POGLAVJA.indexOf(p))}<div><b>${v.t}</b><span>${v.s}</span></div></a>`};
+const pogHtml=p=>{const i=POGLAVJA.indexOf(p),n=napredek(p.id);return`<a class="pog" href="#p-${p.id}">${slika(p.id,i)}<b>${p.t}</b><span>${p.s}</span><i>${n?`<span class="crta"><span style="width:${n}%"></span></span>${n} % osvojeno`:'Še ni začeto'}</i></a>`};
+const vajaHtml=v=>{const p=POGLAVJA.find(x=>x.id==v.ch);return`<a href="#v-${v.id}">${slika(p.id,POGLAVJA.indexOf(p))}<div><b>${v.t}</b><span>${v.s}</span></div></a>`};
 const izbPog=(id,x='')=>`<select id="${id}"><option value="">Vsa poglavja</option>${POGLAVJA.map(p=>`<option value="${p.id}"${p.id==x?' selected':''}>${p.t}</option>`).join('')}</select>`;
 
 // ---------- domov ----------
 function domov(){
   const v=vrstaDanes(),d=doIzpita(),sk=Math.round(POGLAVJA.reduce((a,p)=>a+napredek(p.id),0)/POGLAVJA.length);
-  G.innerHTML=`<section class="pas junak"><div><h1>Psihologija za učitelje</h1><p style="margin-top:14px">Začni s Piagetovim poskusom. V kozarcih A in B je enako vode. Prelij vodo iz B v ozki kozarec C.</p>
-  <div id="pos" class="vrsta"><button class="gumb" id="prelij">Prelij vodo</button></div><div class="odziv" id="odziv" aria-live="polite"></div></div>
-  <svg viewBox="0 0 560 400" role="img" aria-label="Trije kozarci: široka A in B ter visok ozek C">
-  <rect y="330" width="560" height="10" fill="#15161d"/><path d="M0 340h560v60H0z" fill="#ee3f2c"/>
-  <g fill="#1d3fd0"><rect x="42" y="230" width="132" height="98"/><rect class="voda" id="vB" x="212" y="230" width="132" height="98"/><rect class="voda" id="vC" x="412" y="328" width="66" height="0"/></g>
-  <g fill="#fff" opacity=".28"><rect x="54" y="180" width="12" height="136" rx="6"/><rect x="224" y="180" width="12" height="136" rx="6"/><rect x="420" y="70" width="9" height="246" rx="4"/></g>
-  <g fill="none" stroke="#15161d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M38 164v166h140V164"/><path d="M208 164v166h140V164"/><path d="M408 52v278h74V52"/></g>
-  <g style="fill:#fff"><text x="108" y="378" style="fill:#fff">A</text><text x="278" y="378" style="fill:#fff">B</text><text x="445" y="378" style="fill:#fff">C</text></g></svg></section>
+  G.innerHTML=`<section class="pas junak"><div><h1>Psihologija za učitelje</h1><p style="margin-top:14px">Začni s Piagetovim poskusom. V kozarcih A in B je enako soka. Prelij sok iz B v ozki kozarec C.</p>
+  <div id="pos" class="vrsta"><button class="gumb" id="prelij">Prelij sok</button></div><div class="odziv" id="odziv" aria-live="polite"></div></div>
+  ${PRIZOR}</section>
   <section class="pas danes"><div><span class="st">${v.length}</span><p>${v.length?'kartic čaka danes. Ponovi jih, preden začneš z novo snovjo.':'kartic čaka. Za danes je ponavljanje končano.'}</p><a class="gumb" href="#kartice">${v.length?'Začni ponavljati':'Odpri kartice'}</a></div>
-  <div><span class="st">${sk} %</span><p>snovi je osvojene. Lik poglavja se napolni, ko znaš kartice in odgovoriš na kviz.</p><a class="gumb" href="#kviz">Preveri se v kvizu</a></div>
+  <div><span class="st">${sk} %</span><p>snovi je osvojene. Črta pri poglavju se napolni, ko znaš kartice in odgovoriš na kviz.</p><a class="gumb" href="#kviz">Preveri se v kvizu</a></div>
   <div><span class="st">${d==null?'?':d<0?'0':d}</span><p id="izp">${d==null?'Vpiši datum izpita in stran razporedi nove kartice po dnevih.':d<0?'Datum izpita je mimo. Vpiši novega, če greš še enkrat.':d==0?'Izpit je danes. Vso srečo!':(d==1?'dan':d==2?'dneva':d==3||d==4?'dnevi':'dni')+' do izpita. Načrt: '+st(noveNaDan(),'nova kartica','novi kartici','nove kartice','novih kartic')+' na dan.'}</p><label for="datum">Datum izpita</label><input type="date" id="datum" value="${esc(S.izpit)}"></div></section>
   <section class="pas pasica"><div><h2>Testni izpit</h2><p>12 nalog, 36 točk. Drži ali ne drži, obkroževanje, pojmi, atribucije in daljši odgovori.</p></div><a class="gumb" href="#izpit">Izberi izpit</a></section>
   <section class="pas"><div class="glava"><h2>Poglavja</h2><a href="#poglavja">Išči po snovi</a></div><div class="mreza">${POGLAVJA.map(pogHtml).join('')}</div></section>
@@ -64,10 +51,10 @@ function domov(){
   $('#datum').onchange=e=>{S.izpit=e.target.value;shrani();domov();$('#datum').focus()};
   const od=$('#odziv');
   $('#prelij').onclick=()=>{
-    const B=$('#vB'),C=$('#vC');B.style.y='328px';B.style.height='0px';C.style.y='132px';C.style.height='196px';
-    $('#pos').innerHTML='';od.innerHTML='<p><b>Kje je zdaj več vode?</b></p><div class="vrsta"><button class="gumb s" data-o="A">V kozarcu A</button><button class="gumb s" data-o="C">V kozarcu C</button><button class="gumb s" data-o="=">Enako je</button></div>';
+    const B=$('#vB'),C=$('#vC');B.style.y='330px';B.style.height='0px';C.style.y='149px';C.style.height='181px';$('#oci').style.transform='translateX(9px)';
+    $('#pos').innerHTML='';od.innerHTML='<p><b>Kje je zdaj več soka?</b></p><div class="vrsta"><button class="gumb s" data-o="A">V kozarcu A</button><button class="gumb s" data-o="C">V kozarcu C</button><button class="gumb s" data-o="=">Enako je</button></div>';
     od.onclick=e=>{const o=e.target.dataset.o;if(!o)return;
-      od.innerHTML=`<p>${o=='='?'<b>Enako. To je konzervacija.</b> Nič nismo dodali in nič odvzeli, zato količina ostane ista. Otroci to razumejo na stopnji konkretnih operacij, približno od 7. leta.':o=='C'?'<b>Tako bi odgovoril otrok med 2. in 7. letom.</b> Osredotoči se le na višino, prezre pa širino. To je centracija. V resnici je vode enako.':'<b>V resnici je enako.</b> Kozarec A je širši, C pa višji. Ker nismo ničesar dodali ali odvzeli, se količina ohrani. To je konzervacija.'}</p><div class="vrsta"><a class="gumb" href="#p-misljenje">Preberi o Piagetu</a><button class="gumb s" id="znova">Ponovi poskus</button></div>`;
+      od.innerHTML=`<p>${o=='='?'<b>Enako. To je konzervacija.</b> Nič nismo dodali in nič odvzeli, zato količina ostane ista. Otroci to razumejo na stopnji konkretnih operacij, približno od 7. leta.':o=='C'?'<b>Tako bi odgovoril otrok med 2. in 7. letom.</b> Osredotoči se le na višino, prezre pa širino. To je centracija. V resnici je soka enako.':'<b>V resnici je enako.</b> Kozarec A je širši, C pa višji. Ker nismo ničesar dodali ali odvzeli, se količina ohrani. To je konzervacija.'}</p><div class="vrsta"><a class="gumb" href="#p-misljenje">Preberi o Piagetu</a><button class="gumb s" id="znova">Ponovi poskus</button></div>`;
       $('#znova').onclick=ev=>{ev.stopPropagation();domov()}}};
 }
 
@@ -102,8 +89,7 @@ let skok=null;
 function poglavje(id){
   const i=POGLAVJA.findIndex(p=>p.id==id),p=POGLAVJA[i];if(!p)return poglavja();
   const nx=POGLAVJA[i+1],b=barva(i),vv=p.vaje.map(x=>VAJE.find(v=>v.id==x));
-  // lik v nasprotni barvi, da se loči od ozadja
-  G.innerHTML=`<section class="pas pglava ${b}"><div><h1>${p.t}</h1><p>${p.s}. Vir: ${p.vir}.</p></div>${lik(p.o,i+1)}</section>
+  G.innerHTML=`<section class="pas pglava ${b}"><div><h1>${p.t}</h1><p>${p.s}. Vir: ${p.vir}.</p></div>${slika(p.id,i)}</section>
   <section class="pas besedilo"><div class="kazalo">${p.r.map(([t],j)=>`<a href="#p-${id}" data-j="${j}">${t}</a>`).join('')}</div><div id="bes"><div class="namig"><p><span class="zv" aria-hidden="true">*</span> Klikni zvezdico in odpre se razlaga po domače s primerom.</p><button class="gumb s" id="vsez" aria-pressed="false">Odpri vse razlage</button></div>${p.r.map(([t,h],j)=>`<div class="raz" id="r${j}"><h2>${t}</h2>${zZvezdicami(id,j,h)}</div>`).join('')}</div></section>
   ${vv.length?`<section class="pas sklep"><h2 style="margin-bottom:22px">Vaje k poglavju</h2><div class="seznamv">${vv.map(vajaHtml).join('')}</div></section>`:''}
   <section class="pas"><h2 style="margin-bottom:16px">Preveri, kaj znaš</h2><div class="vrsta"><button class="gumb" id="gk">Kartice (${KARTICE[id].length})</button><button class="gumb" id="gq">Kviz (${KVIZ[id].length})</button>${nx?`<a class="gumb s" href="#p-${nx.id}">Naslednje: ${nx.t}</a>`:'<a class="gumb s" href="#izpit">Na testni izpit</a>'}</div></section>`;
@@ -128,7 +114,7 @@ function kartice(){
       $('#vse').onclick=()=>{vrsta=mesaj(KART);skupaj=vrsta.length;narejenih=znam=0;risi()};return}
     const b=S.k[k.id]?.b||0,dni=RAZMIK[Math.min(5,b+1)];
     O.innerHTML=`<div class="meta"><span>${k.p.t}</span><span>${narejenih+1} od ${skupaj}</span></div><div class="trak"><i style="width:${100*narejenih/skupaj}%"></i></div>
-    <button class="kartica" id="kar" aria-live="polite"><span class="kn"><span class="str"><b>${esc(k.a)}</b><small>Najprej odgovori na glas, nato obrni</small></span><span class="str z" aria-hidden="true"><b>${esc(k.b)}</b></span></span></button>
+    <button class="kartica" id="kar" aria-live="polite"><span class="kn"><span class="str">${slika(k.p.id,POGLAVJA.indexOf(k.p))}<b>${esc(k.a)}</b><small>Najprej odgovori na glas, nato obrni</small></span><span class="str z" aria-hidden="true"><b>${esc(k.b)}</b></span></span></button>
     <div class="ocena" id="oc" style="visibility:hidden"><button class="gumb n" data-g="0">Ne znam<small>še danes</small></button><button class="gumb m" data-g="1">Skoraj<small>jutri</small></button><button class="gumb" data-g="2">Znam<small>${dni==1?'jutri':'čez '+dni+' dni'}</small></button></div><p class="op sredina">Tipkovnica: preslednica obrne, 1, 2 in 3 ocenijo.</p>`;
     $('#kar').onclick=obrni;$('#oc').onclick=e=>{const g=e.target.closest('[data-g]');if(g)oceni(+g.dataset.g)}};
   const obrni=()=>{odprta=!odprta;const c=$('#kar');c.classList.toggle('o',odprta);$('.str',c).setAttribute('aria-hidden',odprta);$('.str.z',c).setAttribute('aria-hidden',!odprta);$('#oc').style.visibility='visible'};
@@ -300,7 +286,7 @@ function vrstni(I,v){
     else{nap++;$('#rz').textContent=`»${b.textContent}« pride pozneje.`}};
 }
 function diagram(I,v){
-  const D=v.d,c=i=>`var(--${barva(i)})`,tc=i=>['#15161d','var(--namodri)','light-dark(#fff,#15161d)'][i%3];let g='';
+  const D=v.d,c=i=>`var(--${barva(i)})`,tc=i=>['#2e1f33','var(--namodri)','light-dark(#fff,#2b1420)'][i%3];let g='';
   const del=(i,s)=>`<g data-i="${i}" tabindex="0" role="button" aria-label="${D[i][0]}">${s}</g>`;
   if(v.kind=='steps')g=`<div class="stop" style="--k:1">${D.map((d,i)=>`<button data-i="${i}" style="--n:${v.id=='kohlberg'?i:0}">${d[0]}</button>`).join('')}</div>`;
   if(v.kind=='rings')g=`<svg viewBox="0 0 500 500">${[4,3,2,1,0].map(i=>{const r=80+i*42;return del(i,`<circle cx="250" cy="${496-r}" r="${r}" fill="${c(i)}" stroke="var(--bg)" stroke-width="4"/><text x="250" y="${i?496-2*r+22:416}" fill="${tc(i)}">${D[i][0]}</text>`)}).join('')}</svg>`;
