@@ -1,9 +1,9 @@
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#211823);--ink:light-dark(#2e1f33,#f8ece8);--tiho:light-dark(#6d5a6b,#c5b1bd);
+--bg:light-dark(#fff,#211823);--ink:light-dark(#2e1f33,#fff);--tiho:light-dark(#6d5a6b,#e8dfe5);
 --polje:light-dark(#fdeee8,#32252f);--crta:light-dark(#efdad5,#4d3b48);--rob:light-dark(#a58f9c,#8d7785);
 --rumena:light-dark(#ffcc9e,#f2b27a);--modra:light-dark(#1f6470,#83c9d1);--rdeca:light-dark(#c43a5e,#f590a7);
 --namodri:light-dark(#fff,#12282d);--narde:light-dark(#fff,#2b1420);--crn:#2e1f33;--prav:light-dark(#23744a,#7fd0a0);--narobe:light-dark(#b3261e,#ff9d8f);
---pas1:light-dark(#ffcc9e,#56354a);--pas2:light-dark(#1f6470,#1b4a54);--pas3:light-dark(#c43a5e,#7f2a47);--na1:light-dark(#2e1f33,#fbeee8);
+--pas1:light-dark(#ffcc9e,#56354a);--pas2:light-dark(#1f6470,#1b4a54);--pas3:light-dark(#c43a5e,#7f2a47);--na1:light-dark(#2e1f33,#fff);
 --naslov:"Young Serif",Georgia,serif;--besedilo:"Atkinson Hyperlegible Next",Verdana,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
